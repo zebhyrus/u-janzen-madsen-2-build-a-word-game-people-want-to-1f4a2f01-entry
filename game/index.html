@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDWEAVE — Chain Weave word game</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">WORD<span>WEAVE</span></div>
+  <div class="tagline">Weave words. Chain them. Beat the clock.</div>
+  <button id="btn-sound" class="sound-btn" type="button">♪ sound on</button>
+</header>
+
+<main id="play">
+  <section class="board-col">
+    <div class="stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span class="stat-value" id="hud-score">0</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span class="stat-value" id="hud-time">2:00</span></div>
+      <div class="stat"><span class="stat-label">LEVEL</span><span class="stat-value" id="hud-level">1</span></div>
+      <div class="stat"><span class="stat-label">WORDS</span><span class="stat-value" id="hud-words">0</span></div>
+    </div>
+    <div id="board" aria-label="Letter grid: drag or tap neighbouring letters to weave a word"></div>
+    <div id="message" class="message">Drag across neighbouring letters — or tap them one by one.</div>
+    <div class="controls">
+      <div id="word-chip" class="word-chip empty">pick letters…</div>
+      <button id="btn-clear" class="btn ghost" type="button">CLEAR</button>
+      <button id="btn-submit" class="btn primary" type="button">WEAVE IT ✓</button>
+    </div>
+  </section>
+
+  <aside class="side-col">
+    <div class="card required-card">
+      <div class="card-label">NEXT WORD MUST START WITH</div>
+      <div id="req-letter" class="req-letter any">—</div>
+      <div class="card-note">Chain words to raise the multiplier. Break the chain and it resets — the word still scores.</div>
+    </div>
+    <div class="card chain-card">
+      <div class="card-label">CHAIN MULTIPLIER</div>
+      <div id="hud-chain" class="chain-value">x1</div>
+      <div class="card-note">Every chained word pays its points × the chain. Longer chains, bigger hauls.</div>
+    </div>
+    <div class="card words-card">
+      <div class="card-label">WORDS WOVEN</div>
+      <ul id="words-list" class="words-list"></ul>
+    </div>
+    <div class="card howto-mini">
+      <div class="card-label">HOW TO PLAY</div>
+      <p><b>1.</b> Drag or tap neighbouring letters (8 directions) to spell a word of 3+ letters.<br>
+      <b>2.</b> The next word must start with the <b>last letter</b> of the word before it.<br>
+      <b>3.</b> ★ gold letters pay <b>3×</b>. 120 seconds — level up every 100 points.</p>
+    </div>
+  </aside>
+</main>
+
+<section id="screen-start" class="overlay">
+  <div class="panel start-panel">
+    <h1>WORD<span>WEAVE</span></h1>
+    <p class="subtitle">The word game where every word hands you the next one.</p>
+    <div class="twist">» THE TWIST — <b>CHAIN WEAVE</b>: your next word must start with the <b>last letter</b> of the word you just wove. Keep the chain alive and the multiplier climbs: ×2, ×3, ×4… Break it and the multiplier resets — but the word still scores.</div>
+    <div class="rules">
+      <div><b>SPELL</b><span>Drag — or tap-tap — neighbouring letters (8 directions) to spell a word of 3 or more letters.</span></div>
+      <div><b>SCORE</b><span>Scrabble-style letter values × length bonus. ★ gold letters pay 3×.</span></div>
+      <div><b>CHAIN</b><span>Chained words pay points × chain. Level up every 100 points for rarer, richer letters.</span></div>
+      <div><b>CLOCK</b><span>120 seconds. Weave as many words as you can before time runs out.</span></div>
+    </div>
+    <p class="controls-line">Mouse drag or tap letters · ENTER weaves · ESC clears · BACKSPACE undoes a letter</p>
+    <button id="btn-start" class="btn primary big" type="button">▶ START WEAVING</button>
+    <p class="footnote">An original word game — its own words, art, sounds and rules. 2,512-word built-in dictionary.</p>
+  </div>
+</section>
+
+<section id="screen-end" class="overlay hidden">
+  <div class="panel end-panel">
+    <h2>TIME'S UP!</h2>
+    <div class="end-score-label">YOUR SCORE</div>
+    <div id="end-score" class="end-score">0</div>
+    <div class="end-stats">
+      <div><span class="end-stat-label">BEST WORD</span><span class="end-stat-value"><span id="end-best-word">—</span> <span id="end-best-pts"></span></span></div>
+      <div><span class="end-stat-label">WORDS WOVEN</span><span class="end-stat-value" id="end-words">0</span></div>
+      <div><span class="end-stat-label">LONGEST CHAIN</span><span class="end-stat-value" id="end-chain">0</span></div>
+    </div>
+    <button id="btn-again" class="btn primary big" type="button">↻ WEAVE AGAIN</button>
+  </div>
+</section>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
